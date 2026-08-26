@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-orange-50">
+  <%- include('partials/nav') %>
+  <main class="container mx-auto mt-10 p-8 bg-white rounded-2xl shadow-lg max-w-2xl">
+    <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-2"><%= editing ? 'Edit veggie' : 'Add New veggie' %></h1>
+    <p class="text-center text-gray-500 mb-8">Seller panel — only the fixed host account can access this page.</p>
+    <form action="/host/<%= editing ? 'edit-veggie' : 'add-veggie' %>" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="<%= editing ? veggie._id : '' %>">
+      <label class="block text-sm font-semibold mb-1">veggie Name</label>
+      <input type="text" name="veggieName" value="<%= editing ? veggie.veggieName : '' %>" placeholder="e.g. Kaju Katli" required class="w-full px-4 py-3 mb-5 border rounded-xl">
+      <label class="block text-sm font-semibold mb-1">Price Per Kg (₹)</label>
+      <input type="number" name="pricePerKg" step="0.01" min="1" value="<%= editing ? veggie.pricePerKg : '' %>" placeholder="e.g. 800" required class="w-full px-4 py-3 mb-5 border rounded-xl">
+      <label class="block text-sm font-semibold mb-1">Rating (0-5)</label>
+      <input type="number" name="rating" step="0.1" min="0" max="5" value="<%= editing ? veggie.rating : '' %>" placeholder="4.5" class="w-full px-4 py-3 mb-5 border rounded-xl">
+      <label class="block text-sm font-semibold mb-1">veggie Image</label>
+      <input type="file" name="photo" accept="image/jpg,image/jpeg,image/png,image/webp" <%= editing ? '' : 'required' %> class="w-full px-4 py-3 mb-5 border rounded-xl">
+      <label class="block text-sm font-semibold mb-1">Description</label>
+      <textarea name="description" rows="5" placeholder="Describe ingredients, taste, freshness, packaging, etc." class="w-full px-4 py-3 mb-6 border rounded-xl"><%= editing ? (veggie.description || '') : '' %></textarea>
+      <button class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl"><%= editing ? 'Update veggie' : 'Add veggie' %></button>
+    </form>
+  </main>
+</body>
+</html>

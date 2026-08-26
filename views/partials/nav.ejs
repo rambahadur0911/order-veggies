@@ -1,0 +1,60 @@
+<header class="bg-red-600 text-white p-4 shadow-md sticky top-0 z-20">
+  <nav class="container mx-auto">
+    <div class="hidden md:flex md:justify-between md:items-center gap-4">
+      <ul class="flex items-center flex-wrap gap-1">
+        <li><a href="/" class="py-2 px-4 rounded-lg <%= currentPage === 'index' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">🍬 Veggies Store</a></li>
+        <li><a href="/veggies" class="py-2 px-4 rounded-lg <%= currentPage === 'veggie' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">Our veggies</a></li>
+        <li><a href="/customer-care" class="py-2 px-4 rounded-lg <%= currentPage === 'customer-care' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">Customer Care</a></li>
+        <% if (isLoggedIn && user && user.userType === 'guest') { %>
+          <li><a href="/favourites" class="py-2 px-4 rounded-lg <%= currentPage === 'favourites' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">Favourites</a></li>
+          <li><a href="/bookings" class="py-2 px-4 rounded-lg <%= currentPage === 'bookings' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">My Orders</a></li>
+        <% } %>
+        <% if (isLoggedIn && user && user.userType === 'host') { %>
+          <li><a href="/host/host-veggie-list" class="py-2 px-4 rounded-lg <%= currentPage === 'host-veggies' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">Manage veggies</a></li>
+          <li><a href="/host/add-veggie" class="py-2 px-4 rounded-lg <%= currentPage === 'addveggie' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">Add veggie</a></li>
+          <li><a href="/host/customer-orders" class="py-2 px-4 rounded-lg <%= currentPage === 'orders' ? 'bg-red-700 font-bold' : 'hover:bg-red-500' %>">Customer Orders</a></li>
+        <% } %>
+      </ul>
+      <ul class="flex items-center gap-2">
+        <% if (!isLoggedIn) { %>
+          <li><a href="/signup" class="py-2 px-4 rounded-lg border border-white hover:bg-red-500">Sign Up</a></li>
+          <li><a href="/login" class="bg-white text-red-600 py-2 px-4 rounded-lg font-semibold">Login</a></li>
+        <% } else { %>
+          <li><span class="px-3 py-2 text-sm">Hi, <%= user.firstName %></span></li>
+          <li><form action="/logout" method="POST"><button class="py-2 px-4 rounded-lg border border-white hover:bg-red-500">Logout</button></form></li>
+        <% } %>
+      </ul>
+    </div>
+
+    <div class="md:hidden">
+      <div class="flex justify-between items-center">
+        <a href="/" class="font-bold text-lg">🍬 veggie Shop</a>
+        <button id="mobile-menu-button" class="p-2 rounded-lg hover:bg-red-500">☰</button>
+      </div>
+      <div id="mobile-menu" class="hidden mt-3 border-t border-red-400 pt-2">
+        <div class="flex flex-col gap-1">
+          <a href="/veggies" class="py-2 px-3 rounded hover:bg-red-500">Our veggies</a>
+          <a href="/customer-care" class="py-2 px-3 rounded hover:bg-red-500">Customer Care</a>
+          <% if (isLoggedIn && user && user.userType === 'guest') { %>
+            <a href="/favourites" class="py-2 px-3 rounded hover:bg-red-500">Favourites</a>
+            <a href="/bookings" class="py-2 px-3 rounded hover:bg-red-500">My Orders</a>
+          <% } %>
+          <% if (isLoggedIn && user && user.userType === 'host') { %>
+            <a href="/host/host-veggie-list" class="py-2 px-3 rounded hover:bg-red-500">Manage veggies</a>
+            <a href="/host/add-veggie" class="py-2 px-3 rounded hover:bg-red-500">Add veggie</a>
+            <a href="/host/customer-orders" class="py-2 px-3 rounded hover:bg-red-500">Customer Orders</a>
+          <% } %>
+          <% if (!isLoggedIn) { %>
+            <a href="/signup" class="py-2 px-3 rounded hover:bg-red-500">Sign Up</a>
+            <a href="/login" class="py-2 px-3 rounded bg-white text-red-600">Login</a>
+          <% } else { %>
+            <form action="/logout" method="POST"><button class="py-2 px-3 rounded hover:bg-red-500 w-full text-left">Logout</button></form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<script>
+  document.getElementById("mobile-menu-button")?.addEventListener("click", () => document.getElementById("mobile-menu")?.classList.toggle("hidden"));
+</script>

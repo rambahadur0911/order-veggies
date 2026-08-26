@@ -1,0 +1,29 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-orange-50">
+  <%- include('partials/nav') %>
+  <main class="container mx-auto px-4 py-10 max-w-6xl">
+    <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-10">My Orders</h1>
+    <% if (!bookings.length) { %><div class="bg-white rounded-2xl p-10 text-center shadow"><p class="text-xl text-gray-500">You have not placed any orders yet.</p><a href="/veggies" class="inline-block mt-5 bg-red-500 text-white px-6 py-3 rounded-xl font-semibold">Shop veggies</a></div><% } %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <% bookings.forEach(booking => { %>
+        <article class="bg-white rounded-2xl shadow-md p-6">
+          <% if (booking.veggieId?.photo) { %><img src="<%= booking.veggieId.photo %>" alt="<%= booking.veggieId.veggieName %>" class="w-full h-52 object-cover rounded-xl mb-5"><% } %>
+          <h2 class="text-2xl font-bold"><%= booking.veggieId ? booking.veggieId.veggieName : 'veggie unavailable' %></h2>
+          <div class="mt-4 space-y-2 text-gray-700">
+            <p><strong>Price per kg:</strong> ₹<%= booking.veggieId ? booking.veggieId.pricePerKg : 'N/A' %></p>
+            <p><strong>Quantity:</strong> <%= booking.quantityKg %> kg</p>
+            <p><strong>Total Paid:</strong> <span class="text-red-600 font-bold">₹<%= booking.amount %></span></p>
+            <p><strong>Customer:</strong> <%= booking.name %></p>
+            <p><strong>Phone:</strong> <%= booking.phone %></p>
+            <p><strong>Delivery Address:</strong> <%= booking.address %></p>
+            <p><strong>Order Date:</strong> <%= new Date(booking.createdAt).toLocaleDateString('en-IN') %></p>
+          </div>
+          <div class="mt-5 bg-green-100 text-green-700 text-center py-3 rounded-xl font-bold">✓ Payment Successful</div>
+          <form action="/bookings/delete/<%= booking._id %>" method="POST" class="mt-4"><button class="w-full border border-red-300 text-red-600 py-2 rounded-xl">Remove Order</button></form>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>

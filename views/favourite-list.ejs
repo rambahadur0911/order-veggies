@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-orange-50">
+  <%- include('partials/nav') %>
+  <main class="container mx-auto px-4 py-10 max-w-6xl">
+    <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-10">My Favourite veggies</h1>
+    <% if (!favouriteveggies.length) { %><div class="bg-white rounded-2xl p-10 text-center shadow"><p class="text-xl text-gray-500">No favourite veggies yet.</p></div><% } %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <% favouriteveggies.forEach(veggie => { %><article class="bg-white rounded-2xl shadow overflow-hidden"><img src="<%= veggie.photo %>" alt="<%= veggie.veggieName %>" class="w-full h-48 object-cover"><div class="p-5"><h2 class="text-xl font-bold"><%= veggie.veggieName %></h2><p class="text-red-600 font-bold mt-2">₹<%= veggie.pricePerKg %> / kg</p><form action="/favourites/delete/<%= veggie._id %>" method="POST" class="mt-5"><button class="w-full bg-red-500 text-white py-2 rounded-xl">Remove Favourite</button></form></div></article><% }) %>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-orange-50">
+  <%- include('partials/nav') %>
+  <main class="container mx-auto px-4 py-10 max-w-7xl">
+    <h1 class="text-4xl font-extrabold text-gray-800">Customer Orders</h1>
+    <p class="text-gray-500 mt-2 mb-8">All successfully paid orders received by your veggie shop.</p>
+    <div class="overflow-x-auto bg-white rounded-2xl shadow">
+      <table class="min-w-full text-left">
+        <thead class="bg-red-50"><tr><th class="p-4">veggie</th><th class="p-4">Customer</th><th class="p-4">Contact</th><th class="p-4">Quantity</th><th class="p-4">Amount</th><th class="p-4">Order Date</th></tr></thead>
+        <tbody>
+          <% orders.forEach(order => { %>
+            <tr class="border-t"><td class="p-4 font-semibold"><%= order.veggieId?.veggieName || 'Unavailable' %></td><td class="p-4"><%= order.name %><br><span class="text-sm text-gray-500"><%= order.email %></span></td><td class="p-4"><%= order.phone %><br><span class="text-sm text-gray-500"><%= order.address %></span></td><td class="p-4"><%= order.quantityKg %> kg</td><td class="p-4 font-bold text-red-600">₹<%= order.amount %></td><td class="p-4"><%= new Date(order.createdAt).toLocaleDateString('en-IN') %></td></tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% if (!orders.length) { %><p class="p-10 text-center text-gray-500">No paid customer orders yet.</p><% } %>
+    </div>
+  </main>
+</body>
+</html>

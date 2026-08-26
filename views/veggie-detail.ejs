@@ -1,0 +1,24 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-orange-50">
+  <%- include('partials/nav') %>
+  <main class="container mx-auto px-4 py-10 max-w-6xl">
+    <div class="bg-white rounded-3xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2">
+      <img src="<%= veggie.photo %>" alt="<%= veggie.veggieName %>" class="w-full h-full min-h-96 object-cover">
+      <div class="p-8 md:p-10">
+        <p class="text-red-500 font-semibold uppercase tracking-wider">Fresh veggie</p>
+        <h1 class="text-4xl font-extrabold text-gray-800 mt-2"><%= veggie.veggieName %></h1>
+        <p class="text-gray-600 mt-5 text-lg"><%= veggie.description || 'Freshly prepared and packed with care.' %></p>
+        <div class="mt-7 p-5 bg-orange-50 rounded-2xl"><p class="text-sm text-gray-500">Price</p><p class="text-3xl font-extrabold text-red-600">₹<%= veggie.pricePerKg %> / kg</p></div>
+        <div class="mt-5 flex items-center"><span class="text-yellow-500 text-2xl">★</span><span class="ml-2 font-semibold"><%= veggie.rating || 'New' %> / 5</span></div>
+        <% if (isLoggedIn && user && user.userType === 'guest') { %>
+          <div class="mt-6"><%- include('partials/favourite', {veggie}) %></div>
+          <a href="/book/<%= veggie._id %>" class="block text-center mt-4 bg-red-500 hover:bg-red-600 text-white font-bold py-4 rounded-xl">Order Now</a>
+        <% } else if (!isLoggedIn) { %>
+          <a href="/login" class="block text-center mt-8 bg-red-500 hover:bg-red-600 text-white font-bold py-4 rounded-xl">Login to Order</a>
+        <% } %>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

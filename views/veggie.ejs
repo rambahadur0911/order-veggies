@@ -1,0 +1,26 @@
+<%- include('partials/head') %>
+</head>
+<body class="bg-orange-50">
+  <%- include('partials/nav') %>
+  <main class="container mx-auto px-4 py-10">
+    <div class="text-center mb-10"><h1 class="text-4xl font-extrabold text-gray-800">Shop Our veggies</h1><p class="text-gray-600 mt-2">Choose a veggie, select the quantity in kg, and place your order.</p></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <% registeredVeggies.forEach(veggie => { %>
+        <article class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition">
+          <img src="<%= veggie.photo %>" alt="<%= veggie.veggieName %>" class="w-full h-56 object-cover">
+          <div class="p-5">
+            <h3 class="text-2xl font-bold text-gray-800"><%= veggie.veggieName %></h3>
+            <p class="text-gray-600 mt-2 min-h-12"><%= veggie.description || 'Fresh and delicious.' %></p>
+            <div class="flex justify-between items-center mt-5"><span class="text-xl font-bold text-red-600">₹<%= veggie.pricePerKg %> / kg</span><span class="text-yellow-500">★ <%= veggie.rating || 'New' %></span></div>
+            <div class="flex gap-2 mt-5">
+              <a href="/veggies/<%= veggie._id %>" class="flex-1 text-center bg-gray-100 hover:bg-gray-200 py-3 rounded-xl font-semibold">Details</a>
+              <% if (isLoggedIn && user && user.userType === 'guest') { %><a href="/book/<%= veggie._id %>" class="flex-1 text-center bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-semibold">Order</a><% } else if (!isLoggedIn) { %><a href="/login" class="flex-1 text-center bg-red-500 text-white py-3 rounded-xl font-semibold">Order</a><% } %>
+            </div>
+            <% if (isLoggedIn && user && user.userType === 'guest') { %><div class="mt-3"><%- include('partials/favourite', {veggie}) %></div><% } %>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </main>
+</body>
+</html>
