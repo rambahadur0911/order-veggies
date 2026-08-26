@@ -32,7 +32,7 @@ exports.sendBookingConfirmation = async ({
       <p><strong>Email:</strong> ${booking.email}</p>
       <p><strong>Phone:</strong> ${booking.phone}</p>
       <p><strong>Address:</strong> ${booking.address}</p>
-      <p style="color:#555">Thank you for ordering from our veggie shop.</p>
+      <p style="color:#555">Thank you for ordering from our veggie Store.</p>
     </div>`;
 
   const sellerHtml = `
@@ -51,13 +51,13 @@ exports.sendBookingConfirmation = async ({
 
   await Promise.all([
     transporter.sendMail({
-      from: `"veggie Shop" <${process.env.EMAIL_USER}>`,
+      from: `"veggie Store" <${process.env.EMAIL_USER}>`,
       to: guestEmail,
       subject: `Order Confirmed - ${veggie.veggieName}`,
       html: customerHtml,
     }),
     transporter.sendMail({
-      from: `"veggie Shop" <${process.env.EMAIL_USER}>`,
+      from: `"veggie Store" <${process.env.EMAIL_USER}>`,
       to: hostEmail,
       subject: `New Order - ${veggie.veggieName}`,
       html: sellerHtml,

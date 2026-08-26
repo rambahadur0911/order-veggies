@@ -7,7 +7,7 @@ exports.getIndex = async (req, res, next) => {
     const registeredVeggies = await Veggie.find().sort({ createdAt: -1 });
     res.render("index", {
       registeredVeggies,
-      pageTitle: "Fresh veggies | veggie Shop",
+      pageTitle: "Fresh veggies | veggie Store",
       currentPage: "index",
       isLoggedIn: req.isLoggedIn,
       user: req.user,
@@ -90,7 +90,7 @@ exports.getveggieDetails = async (req, res, next) => {
 
     res.render("veggie-detail", {
       veggie,
-      pageTitle: `${veggie.veggieName} | veggie Shop`,
+      pageTitle: `${veggie.veggieName} | veggie Store`,
       currentPage: "veggie",
       isLoggedIn: req.isLoggedIn,
       user: req.user,
@@ -152,7 +152,7 @@ exports.getCustomerDetails = async (req, res, next) => {
 
     res.render("customer-details", {
       veggie,
-      pageTitle: "Customer Details | veggie Shop",
+      pageTitle: "Customer Details | veggie Store",
       currentPage: "bookings",
       isLoggedIn: req.isLoggedIn,
       user: req.user,
@@ -166,14 +166,14 @@ exports.postCustomerDetails = exports.getCustomerDetails;
 
 exports.getCustomerCare = (req, res) => {
   res.render("customer-care", {
-    pageTitle: "Customer Care | veggie Shop",
+    pageTitle: "Customer Care | veggie Store",
     currentPage: "customer-care",
     isLoggedIn: req.isLoggedIn,
     user: req.user,
     host: {
       name:
         process.env.HOST_NAME ||
-        `${process.env.HOST_FIRST_NAME || "veggie Shop"} ${process.env.HOST_LAST_NAME || "Owner"}`,
+        `${process.env.HOST_FIRST_NAME || "veggie Store"} ${process.env.HOST_LAST_NAME || "Owner"}`,
       email: process.env.HOST_EMAIL || "",
       phone: process.env.HOST_PHONE || "",
       address: process.env.HOST_ADDRESS || "",

@@ -1,6 +1,6 @@
-# veggie Shop Conversion
+# veggie Store Conversion
 
-This project is converted from the original hotel/Airbnb-style application into a single-seller veggie shop.
+This project is converted from the original hotel/Airbnb-style application into a single-seller veggie Store.
 
 ## Main changes
 
@@ -19,7 +19,7 @@ This project is converted from the original hotel/Airbnb-style application into 
 - Customer order history now shows veggie, quantity, amount, customer and delivery details.
 - Seller dashboard includes Manage veggies, Add veggie and Customer Orders.
 - New Customer Care page is available from the navbar and shows the seller details configured in `.env`.
-- Branding/navbar/veggie page copy is changed from Airbnb/hotel language to a veggie-shop/seller website.
+- Branding/navbar/veggie page copy is changed from Airbnb/hotel language to a veggie-Store/seller website.
 - Order confirmation emails are rewritten for veggie orders.
 
 ## Environment

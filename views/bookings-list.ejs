@@ -4,7 +4,7 @@
   <%- include('partials/nav') %>
   <main class="container mx-auto px-4 py-10 max-w-6xl">
     <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-10">My Orders</h1>
-    <% if (!bookings.length) { %><div class="bg-white rounded-2xl p-10 text-center shadow"><p class="text-xl text-gray-500">You have not placed any orders yet.</p><a href="/veggies" class="inline-block mt-5 bg-red-500 text-white px-6 py-3 rounded-xl font-semibold">Shop veggies</a></div><% } %>
+    <% if (!bookings.length) { %><div class="bg-white rounded-2xl p-10 text-center shadow"><p class="text-xl text-gray-500">You have not placed any orders yet.</p><a href="/veggies" class="inline-block mt-5 bg-red-500 text-white px-6 py-3 rounded-xl font-semibold">Store veggies</a></div><% } %>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
       <% bookings.forEach(booking => { %>
         <article class="bg-white rounded-2xl shadow-md p-6">

@@ -6,14 +6,14 @@
     <div class="bg-white rounded-3xl shadow-lg p-8 md:p-12 text-center">
       <div class="text-5xl mb-4">📞</div>
       <h1 class="text-4xl font-extrabold text-gray-800">Customer Care</h1>
-      <p class="text-gray-500 mt-3">Need help with an order, payment, delivery, or product? Contact the shop owner directly.</p>
+      <p class="text-gray-500 mt-3">Need help with an order, payment, delivery, or product? Contact the Store owner directly.</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-10 text-left">
-        <div class="p-5 bg-orange-50 rounded-2xl"><p class="text-sm text-gray-500">Shop Owner</p><p class="text-xl font-bold"><%= host.name %></p></div>
+        <div class="p-5 bg-orange-50 rounded-2xl"><p class="text-sm text-gray-500">Store Owner</p><p class="text-xl font-bold"><%= host.name %></p></div>
         <div class="p-5 bg-orange-50 rounded-2xl"><p class="text-sm text-gray-500">Email</p><p class="text-xl font-bold break-all"><%= host.email %></p></div>
         <div class="p-5 bg-orange-50 rounded-2xl"><p class="text-sm text-gray-500">Phone</p><p class="text-xl font-bold"><%= host.phone || 'Not configured' %></p></div>
         <div class="p-5 bg-orange-50 rounded-2xl"><p class="text-sm text-gray-500">WhatsApp</p><p class="text-xl font-bold"><%= host.whatsapp || 'Not configured' %></p></div>
       </div>
-      <div class="mt-5 p-5 bg-orange-50 rounded-2xl text-left"><p class="text-sm text-gray-500">Shop Address</p><p class="font-semibold"><%= host.address || 'Not configured' %></p></div>
+      <div class="mt-5 p-5 bg-orange-50 rounded-2xl text-left"><p class="text-sm text-gray-500">Store Address</p><p class="font-semibold"><%= host.address || 'Not configured' %></p></div>
       <div class="mt-5 p-5 bg-orange-50 rounded-2xl text-left"><p class="text-sm text-gray-500">Support Hours</p><p class="font-semibold"><%= host.hours %></p></div>
     </div>
   </main>

@@ -62,7 +62,7 @@ app.use(
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    store: MongoStore.create({
+    Store: MongoStore.create({
       mongoUrl: DB_PATH,
       collectionName: "sessions",
       ttl: 3 * 24 * 60 * 60,
@@ -120,7 +120,7 @@ mongoose
     await migrateLegacyveggieFields();
     await ensureFixedHostAccount();
     app.listen(PORT, () =>
-      console.log(`veggie shop is running on http://localhost:${PORT}`),
+      console.log(`veggie Store is running on http://localhost:${PORT}`),
     );
   })
   .catch((error) => console.error("Error connecting to MongoDB:", error));

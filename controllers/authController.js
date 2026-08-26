@@ -5,7 +5,7 @@ const { getHostEmail } = require("../utils/hostAccount");
 
 exports.getLogin = (req, res) => {
   res.render("auth/login", {
-    pageTitle: "Login | veggie Shop",
+    pageTitle: "Login | veggie Store",
     currentPage: "login",
     isLoggedIn: false,
     errors: [],
@@ -16,7 +16,7 @@ exports.getLogin = (req, res) => {
 
 exports.getSignup = (req, res) => {
   res.render("auth/signup", {
-    pageTitle: "Create Customer Account | veggie Shop",
+    pageTitle: "Create Customer Account | veggie Store",
     currentPage: "signup",
     isLoggedIn: false,
     errors: [],
@@ -75,7 +75,7 @@ exports.postSignup = [
 
     const renderError = (messages) =>
       res.status(422).render("auth/signup", {
-        pageTitle: "Create Customer Account | veggie Shop",
+        pageTitle: "Create Customer Account | veggie Store",
         currentPage: "signup",
         isLoggedIn: false,
         errors: messages,
@@ -87,7 +87,7 @@ exports.postSignup = [
       return renderError(errors.array().map((err) => err.msg));
 
     if (email.toLowerCase() === getHostEmail()) {
-      return renderError(["This email is reserved for the shop owner."]);
+      return renderError(["This email is reserved for the Store owner."]);
     }
 
     try {
@@ -121,7 +121,7 @@ exports.postLogin = async (req, res, next) => {
 
     if (!user) {
       return res.status(422).render("auth/login", {
-        pageTitle: "Login | veggie Shop",
+        pageTitle: "Login | veggie Store",
         currentPage: "login",
         isLoggedIn: false,
         errors: ["User does not exist"],
@@ -144,7 +144,7 @@ exports.postLogin = async (req, res, next) => {
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(422).render("auth/login", {
-        pageTitle: "Login | veggie Shop",
+        pageTitle: "Login | veggie Store",
         currentPage: "login",
         isLoggedIn: false,
         errors: ["Invalid Password"],

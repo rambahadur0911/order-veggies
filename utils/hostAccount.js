@@ -23,7 +23,7 @@ async function ensureFixedHostAccount() {
 
   if (!host) {
     host = await User.create({
-      firstName: process.env.HOST_FIRST_NAME || "veggie Shop",
+      firstName: process.env.HOST_FIRST_NAME || "veggie Store",
       lastName: process.env.HOST_LAST_NAME || "Owner",
       email,
       password: hashedPassword,
@@ -31,7 +31,7 @@ async function ensureFixedHostAccount() {
     });
   } else {
     host.firstName =
-      process.env.HOST_FIRST_NAME || host.firstName || "veggie Shop";
+      process.env.HOST_FIRST_NAME || host.firstName || "veggie Store";
     host.lastName = process.env.HOST_LAST_NAME || host.lastName || "Owner";
     host.password = hashedPassword;
     host.userType = "host";
